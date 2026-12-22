@@ -223,7 +223,11 @@ const CONFIG = {
 };
 {
   const q = new URLSearchParams(location.search);
-  if (q.get('whep')) CONFIG.whep = q.get('whep');
+  // Local testing only: a link must not be able to point the public page at someone else's stream.
+  try {
+    const w = new URL(q.get('whep'));
+    if (['localhost', '127.0.0.1'].includes(w.hostname)) CONFIG.whep = w.href;
+  } catch {}
 }
 
 const $ = id => document.getElementById(id);
