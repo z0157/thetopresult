@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offline — The Top Result</title>
+<meta name="description" content="Mike's live stream, in 4K. When it's on, it's here.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Top Result — Live">
+<meta property="og:description" content="Live in 4K. When it's on, it's here.">
+<meta name="theme-color" content="#06080c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='17' fill='%230f1a2e'/><rect x='10' y='13' width='44' height='16' rx='8' fill='%2338bdf8' opacity='.28'/><rect x='13' y='16' width='38' height='10' rx='5' fill='%2338bdf8'/><rect x='13' y='31' width='27' height='7' rx='3.5' fill='%23ffffff' opacity='.26'/><rect x='13' y='43' width='19' height='7' rx='3.5' fill='%23ffffff' opacity='.14'/></svg>">
+<style>
+:root{
+  --bg:#06080c; --bg2:#0b1120; --bg3:#08172a;
+  --fg:#eef2f7; --dim:#7c8aa0; --dim2:#4a5668;
+  --brand:#38bdf8; --live:#ff3d3d;
+  --line:rgba(255,255,255,.10);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:'Bricolage Grotesque','Sora',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:13px;
+  line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ---------- stage ---------- */
+.stage{position:fixed;inset:0;background:#000}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;
+  opacity:0;transition:opacity .7s ease}
+body[data-state="live"] video{opacity:1}
+
+/* ---------- curtain (offline / connecting) ---------- */
+.curtain{position:absolute;inset:0;z-index:3;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(1100px 640px at 88% 112%,rgba(56,189,248,.22),transparent 62%),
+    radial-gradient(760px 480px at 6% -8%,rgba(56,189,248,.10),transparent 60%),
+    linear-gradient(162deg,var(--bg) 0%,var(--bg2) 66%,var(--bg3) 100%);
+  transition:opacity .55s ease,visibility 0s linear .55s;
+  visibility:visible;opacity:1}
+body[data-state="live"] .curtain{opacity:0;visibility:hidden;pointer-events:none}
+.curtain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px)}
+.curtain::after{content:"";position:absolute;inset:-20%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 42%,rgba(56,189,248,.12) 50%,transparent 58%);
+  background-size:220% 100%;animation:sweep 11s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+.curtain-in{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:min(92vw,1100px)}
+.curtain-in>*{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.curtain-in>:nth-child(1){animation-delay:.05s}
+.curtain-in>:nth-child(2){animation-delay:.18s}
+.curtain-in>:nth-child(3){animation-delay:.34s}
+.curtain-in>:nth-child(4){animation-delay:.46s}
+@keyframes rise{to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brand);font-weight:600}
+.word{font-family:var(--display);font-weight:800;font-size:clamp(64px,17vw,270px);
+  letter-spacing:-.035em;line-height:.88;margin:14px 0 22px;
+  font-variation-settings:"opsz" 96}
+body[data-state="offline"] .word,body[data-state="idle"] .word{
+  color:transparent;-webkit-text-stroke:2px rgba(238,242,247,.62)}
+body[data-state="connecting"] .word{
+  background:linear-gradient(100deg,#fff 0%,#a9bdd6 45%,var(--brand) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards,breathe 1.6s ease-in-out .7s infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+.sub{color:var(--dim);font-size:clamp(13px,1.4vw,15px);max-width:52ch;margin:0 auto}
+.meta{margin-top:26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2)}
+.meta b{color:var(--dim);font-weight:600}
+
+/* ---------- chrome ---------- */
+.top,.bar{position:absolute;left:0;right:0;z-index:5;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;padding:18px 22px;
+  transition:opacity .35s ease}
+.top{top:0;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.bar{bottom:0;align-items:flex-end;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+body.idle .top,body.idle .bar,body.idle .panel{opacity:0;pointer-events:none}
+body.idle{cursor:none}
+
+.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;
+  font-size:17px;letter-spacing:-.02em;color:#fff}
+.wordmark svg{width:28px;height:28px;display:block;flex:none}
+.wordmark small{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);margin-left:2px}
+
+.onair{display:none;align-items:center;gap:9px;font-weight:600;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:#fff;background:rgba(6,8,12,.55);border:1px solid var(--line);
+  padding:7px 13px 7px 10px;border-radius:999px;backdrop-filter:blur(8px)}
+body[data-state="live"] .onair{display:inline-flex}
+.onair i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--live);
+  box-shadow:0 0 10px var(--live)}
+.onair i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--live);
+  animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+
+.hud{display:none;flex-wrap:wrap;align-items:center;font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);white-space:nowrap}
+body[data-state="live"] .hud{display:flex}
+.hud b{color:var(--fg);font-weight:600;margin-right:4px}
+.hud b.res{color:var(--brand)}
+.hud .sep{opacity:.35;margin:0 8px}
+
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ctl{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;
+  background:rgba(6,8,12,.55);border:1px solid var(--line);color:var(--fg);cursor:pointer;
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  backdrop-filter:blur(8px);transition:border-color .15s,background .15s,transform .15s}
+.ctl:hover{border-color:var(--brand);background:rgba(56,189,248,.10)}
+.ctl:active{transform:translateY(1px)}
+.ctl[aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+.ctl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctl.icon{width:34px;padding:0;justify-content:center}
+.ctl.discord{border-color:rgba(88,101,242,.6);color:#c7cbff}
+.ctl.discord:hover{background:rgba(88,101,242,.18);border-color:#5865f2}
+.vol{display:none;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:999px;
+  background:rgba(6,8,12,.55);border:1px solid var(--line);backdrop-filter:blur(8px)}
+body[data-state="live"] .vol{display:inline-flex}
+.vol svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vol input{width:84px;accent-color:var(--brand);cursor:pointer}
+
+/* ---------- stats panel ---------- */
+.panel{position:absolute;top:68px;right:22px;z-index:6;min-width:264px;padding:14px 16px;
+  background:rgba(6,8,12,.74);border:1px solid var(--line);backdrop-filter:blur(12px);
+  border-radius:12px;transition:opacity .35s ease}
+.panel h2{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brand);font-weight:600;margin-bottom:10px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:12px}
+.panel dt{color:var(--dim)}
+.panel dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- tap to play ---------- */
+.tap{position:absolute;inset:0;z-index:7;display:grid;place-items:center;border:0;
+  background:rgba(0,0,0,.5);color:#fff;cursor:pointer;font-family:var(--display);font-weight:800;
+  font-size:clamp(30px,6vw,64px);letter-spacing:-.04em;backdrop-filter:blur(3px)}
+.tap span{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);margin-top:10px}
+
+@media(max-width:640px){
+  .top,.bar{padding:14px 14px}
+  .wordmark small{display:none}
+  .hud{font-size:10.5px}
+  .bar{flex-direction:column;align-items:stretch;gap:12px}
+  .controls{justify-content:space-between}
+  .vol{display:none!important}
+  .panel{right:14px;left:14px;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .curtain::after,.onair i::after,body[data-state="connecting"] .word{animation:none}
+  .curtain-in>*{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-state="idle">
+
+<main class="stage" id="stage">
+  <video id="v" playsinline autoplay muted preload="none"></video>
+
+  <section class="curtain" id="curtain" aria-live="polite">
+    <div class="curtain-in">
+      <p class="eyebrow">stream.thetopresult.com</p>
+      <h1 class="word" id="word">OFFLINE</h1>
+      <p class="sub" id="sub">Nothing on air right now. This page keeps checking and will start on its own.</p>
+      <p class="meta" id="meta"></p>
+    </div>
+  </section>
+
+  <button class="tap" id="tap" hidden>Tap to play<span>autoplay was blocked by your browser</span></button>
+
+  <header class="top">
+    <a class="wordmark" href="/business/" title="The Top Result — websites for local service businesses">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#0f1a2e"/><rect x="13" y="16" width="38" height="10" rx="5" fill="#38bdf8"/><rect x="13" y="31" width="27" height="7" rx="3.5" fill="#fff" opacity=".26"/><rect x="13" y="43" width="19" height="7" rx="3.5" fill="#fff" opacity=".14"/></svg>
+      The Top Result <small>/ live</small>
+    </a>
+    <div class="onair"><i></i>Live</div>
+  </header>
+
+  <aside class="panel" id="panel" hidden>
+    <h2>Stream stats</h2>
+    <dl id="statsList"></dl>
+  </aside>
+
+  <footer class="bar">
+    <div class="hud" id="hud"></div>
+    <div class="controls">
+      <a class="ctl discord" id="btnDiscord" hidden target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M8.5 15.5c1 .7 2.2 1 3.5 1s2.5-.3 3.5-1M9 11.5h.01M15 11.5h.01M6 18l-2 2V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v12l-2-2"/></svg>
+        Discord
+      </a>
+      <button class="ctl" id="btnMute" aria-pressed="false" title="Mute / unmute (M)">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path id="volWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span id="muteLabel">Unmute</span>
+      </button>
+      <label class="vol" title="Volume">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/></svg>
+        <input type="range" id="volume" min="0" max="1" step="0.02" value="1" aria-label="Volume">
+      </label>
+      <button class="ctl" id="btnStats" aria-pressed="false" title="Stats (S)">Stats</button>
+      <button class="ctl icon" id="btnPip" title="Picture in picture (P)" aria-label="Picture in picture">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="ctl icon" id="btnFs" title="Fullscreen (F)" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+      </button>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   Config. The WHEP endpoint is the only thing the page needs to know.
+   For local testing:  ?whep=http://localhost:8889/live/whep
+   ===================================================================== */
+const CONFIG = {
+  whep: 'https://stream.thetopresult.com/live/whep',
+  discordInvite: '',            // e.g. 'https://discord.gg/xxxx' — shows a button when set
+  pollSeconds: 4,               // how often to re-check while offline
+  handshakeTimeoutMs: 12000,
+};
+{
+  const q = new URLSearchParams(location.search);
+  if (q.get('whep')) CONFIG.whep = q.get('whep');
+}
+
+const $ = id => document.getElementById(id);
+const video = $('v'), word = $('word'), sub = $('sub'), meta = $('meta'),
+      hud = $('hud'), tap = $('tap'), panel = $('panel'), statsList = $('statsList'),
+      btnMute = $('btnMute'), muteLabel = $('muteLabel'), volWave = $('volWave'),
+      volume = $('volume'), btnStats = $('btnStats'), btnPip = $('btnPip'),
+      btnFs = $('btnFs'), btnDiscord = $('btnDiscord'), stage = $('stage');
+
+let pc = null, sessionUrl = null, gen = 0, state = 'idle';
+let pollTimer = null, statsTimer = null, countdown = 0, connectedAt = 0;
+let prevBytes = 0, prevTs = 0, lastDropAt = 0;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+// Small DOM helper: el('b', 'text', 'class') — everything is textContent, never markup.
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text != null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+
+/* ---------- state ---------- */
+function setState(s, w, t) {
+  state = s;
+  document.body.dataset.state = s;
+  if (w !== undefined) word.textContent = w;
+  if (t !== undefined) sub.textContent = t;
+  document.title = s === 'live' ? '● Live — The Top Result'
+                 : s === 'connecting' ? 'Connecting — The Top Result'
+                 : 'Offline — The Top Result';
+  poke();
+}
+
+/* ---------- WHEP ---------- */
+function waitForIce(peer, ms) {
+  if (peer.iceGatheringState === 'complete') return Promise.resolve();
+  return new Promise(res => {
+    const t = setTimeout(done, ms);
+    function chk() { if (peer.iceGatheringState === 'complete') done(); }
+    function done() { clearTimeout(t); peer.removeEventListener('icegatheringstatechange', chk); res(); }
+    peer.addEventListener('icegatheringstatechange', chk);
+  });
+}
+
+async function connect(my) {
+  const stream = new MediaStream();
+  pc = new RTCPeerConnection({ bundlePolicy: 'max-bundle' });
+  const peer = pc;
+  peer.addTransceiver('video', { direction: 'recvonly' });
+  peer.addTransceiver('audio', { direction: 'recvonly' });
+  peer.ontrack = e => {
+    stream.addTrack(e.track);
+    if (video.srcObject !== stream) video.srcObject = stream;
+  };
+  let discTimer = null;
+  const onConn = () => {
+    if (my !== gen) return;
+    const cs = peer.connectionState || peer.iceConnectionState;
+    if (cs === 'connected' || cs === 'completed') { clearTimeout(discTimer); onLive(); }
+    else if (cs === 'failed' || cs === 'closed') dropped('Connection lost');
+    else if (cs === 'disconnected') {
+      clearTimeout(discTimer);
+      discTimer = setTimeout(() => { if (my === gen && peer.connectionState === 'disconnected') dropped('Connection lost'); }, 6000);
+    }
+  };
+  peer.onconnectionstatechange = onConn;
+  peer.oniceconnectionstatechange = onConn;
+
+  const offer = await peer.createOffer();
+  if (my !== gen) throw new Error('stale');
+  await peer.setLocalDescription(offer);
+  await waitForIce(peer, 1500);
+  if (my !== gen) throw new Error('stale');
+
+  let res;
+  try {
+    res = await fetch(CONFIG.whep, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/sdp' },
+      body: peer.localDescription.sdp,
+    });
+  } catch { throw new Error('unreachable'); }
+  if (my !== gen) throw new Error('stale');
+  if (res.status === 404) throw new Error('offline');
+  if (res.status !== 201) throw new Error('http ' + res.status);
+
+  const loc = res.headers.get('Location');
+  sessionUrl = loc ? new URL(loc, CONFIG.whep).href : null;
+  const answer = await res.text();
+  if (my !== gen) throw new Error('stale');
+  await peer.setRemoteDescription({ type: 'answer', sdp: answer });
+
+  setTimeout(() => { if (my === gen && state === 'connecting') dropped('Handshake timed out'); }, CONFIG.handshakeTimeoutMs);
+}
+
+async function attempt() {
+  clearTimeout(pollTimer);
+  const my = ++gen;
+  setState('connecting', 'CONNECTING', 'Negotiating with the stream server.');
+  meta.textContent = '';
+  try {
+    await connect(my);
+  } catch (err) {
+    if (my !== gen || err.message === 'stale') return;
+    teardown();
+    if (err.message === 'offline') {
+      setState('offline', 'OFFLINE', 'Nothing on air right now. This page keeps checking and will start on its own.');
+    } else if (err.message === 'unreachable') {
+      setState('offline', 'OFFLINE', 'The stream server is not reachable. Retrying.');
+    } else {
+      setState('offline', 'OFFLINE', 'The server answered unexpectedly (' + err.message + '). Retrying.');
+    }
+    schedulePoll();
+  }
+}
+
+function teardown() {
+  gen++;
+  stopStats();
+  if (sessionUrl) { fetch(sessionUrl, { method: 'DELETE', keepalive: true }).catch(() => {}); sessionUrl = null; }
+  if (pc) {
+    pc.ontrack = null; pc.onconnectionstatechange = null; pc.oniceconnectionstatechange = null;
+    try { pc.close(); } catch {}
+    pc = null;
+  }
+  video.srcObject = null;
+  tap.hidden = true;
+}
+
+function dropped(reason) {
+  teardown();
+  lastDropAt = Date.now();
+  setState('offline', 'OFFLINE', reason + '. Checking again shortly.');
+  schedulePoll();
+}
+
+function schedulePoll() {
+  countdown = CONFIG.pollSeconds;
+  tick();
+}
+function tick() {
+  meta.replaceChildren('next check in ', el('b', countdown + 's'),
+                       lastDropAt ? ' · last live ' + ago(lastDropAt) : '');
+  if (countdown <= 0) { attempt(); return; }
+  pollTimer = setTimeout(() => { countdown--; tick(); }, 1000);
+}
+function ago(ts) {
+  const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
+  if (s < 60) return s + 's ago';
+  const m = Math.round(s / 60);
+  if (m < 60) return m + ' min ago';
+  return Math.round(m / 60) + ' h ago';
+}
+
+/* ---------- live ---------- */
+async function onLive() {
+  if (state === 'live') return;
+  connectedAt = Date.now();
+  setState('live');
+  video.muted = store.get('tr-muted', '1') === '1';
+  video.volume = parseFloat(store.get('tr-volume', '1'));
+  volume.value = video.volume;
+  syncMuteUI();
+  try {
+    await video.play();
+  } catch {
+    video.muted = true; syncMuteUI();
+    try { await video.play(); } catch { tap.hidden = false; }
+  }
+  startStats();
+}
+
+tap.addEventListener('click', async () => {
+  try { await video.play(); tap.hidden = true; } catch {}
+});
+
+/* ---------- stats ---------- */
+function startStats() { prevBytes = 0; prevTs = 0; sample(); statsTimer = setInterval(sample, 1000); }
+function stopStats() { clearInterval(statsTimer); statsTimer = null; hud.replaceChildren(); }
+
+async function sample() {
+  if (!pc || state !== 'live') return;
+  let report;
+  try { report = await pc.getStats(); } catch { return; }
+  let inb = null, aud = null, pair = null; const codecs = {};
+  report.forEach(s => {
+    if (s.type === 'inbound-rtp' && s.kind === 'video') inb = s;
+    if (s.type === 'inbound-rtp' && s.kind === 'audio') aud = s;
+    if (s.type === 'codec') codecs[s.id] = s;
+    if (s.type === 'candidate-pair' && s.state === 'succeeded' && (s.nominated || !pair)) pair = s;
+  });
+  if (!inb) return;
+
+  let mbps = 0;
+  if (prevTs && inb.timestamp > prevTs) {
+    mbps = (inb.bytesReceived - prevBytes) * 8 / ((inb.timestamp - prevTs) / 1000) / 1e6;
+  }
+  prevBytes = inb.bytesReceived; prevTs = inb.timestamp;
+
+  const codec = ((codecs[inb.codecId] || {}).mimeType || '').replace('video/', '');
+  const fps = Math.round(inb.framesPerSecond || 0);
+  const h = inb.frameHeight || 0, w = inb.frameWidth || 0;
+  const rtt = pair && pair.currentRoundTripTime != null ? Math.round(pair.currentRoundTripTime * 1000) : null;
+  const jb = inb.jitterBufferEmittedCount ? Math.round(inb.jitterBufferDelay / inb.jitterBufferEmittedCount * 1000) : null;
+
+  // HUD: [value, unit, class]
+  const parts = [];
+  if (h) parts.push([resLabel(w, h), '', 'res']);
+  if (fps) parts.push([String(fps), 'fps']);
+  parts.push([mbps.toFixed(1), 'Mb/s']);
+  if (codec) parts.push([codec, '']);
+  if (rtt != null) parts.push([String(rtt), 'ms rtt']);
+  const nodes = [];
+  parts.forEach(([v, unit, cls], i) => {
+    if (i) nodes.push(el('span', '/', 'sep'));
+    nodes.push(el('b', v, cls));
+    if (unit) nodes.push(unit);
+  });
+  hud.replaceChildren(...nodes);
+
+  if (!panel.hidden) {
+    const rows = [
+      ['Resolution', w && h ? w + ' × ' + h : '—'],
+      ['Frame rate', fps ? fps + ' fps' : '—'],
+      ['Bitrate', mbps.toFixed(2) + ' Mb/s'],
+      ['Codec', codec || '—'],
+      ['Decoder', inb.decoderImplementation || '—'],
+      ['HW decode', inb.powerEfficientDecoder == null ? '—' : (inb.powerEfficientDecoder ? 'yes' : 'no')],
+      ['Round trip', rtt != null ? rtt + ' ms' : '—'],
+      ['Jitter buffer', jb != null ? jb + ' ms' : '—'],
+      ['Packets lost', (inb.packetsLost || 0) + (aud ? ' / ' + (aud.packetsLost || 0) + ' audio' : '')],
+      ['Frames dropped', inb.framesDropped != null ? inb.framesDropped : '—'],
+      ['Transport', pair ? (pair.protocol || (report.get(pair.localCandidateId) || {}).protocol || '—') : '—'],
+      ['Watching', fmtDur(Date.now() - connectedAt)],
+    ];
+    statsList.replaceChildren(...rows.flatMap(([k, v]) => [el('dt', k), el('dd', String(v))]));
+  }
+}
+function resLabel(w, h) {
+  if (h >= 2100 || w >= 3800) return '4K · ' + h + 'p';
+  if (h >= 1400) return '1440p';
+  return h + 'p';
+}
+function fmtDur(ms) {
+  const s = Math.floor(ms / 1000), m = Math.floor(s / 60), hh = Math.floor(m / 60);
+  const two = n => String(n).padStart(2, '0');
+  return (hh ? hh + ':' : '') + two(m % 60) + ':' + two(s % 60);
+}
+
+/* ---------- controls ---------- */
+function syncMuteUI() {
+  muteLabel.textContent = video.muted ? 'Unmute' : 'Mute';
+  btnMute.setAttribute('aria-pressed', String(!video.muted));
+  volWave.style.opacity = video.muted ? '.25' : '1';
+}
+btnMute.addEventListener('click', () => {
+  video.muted = !video.muted;
+  store.set('tr-muted', video.muted ? '1' : '0');
+  syncMuteUI();
+});
+volume.addEventListener('input', () => {
+  video.volume = parseFloat(volume.value);
+  store.set('tr-volume', volume.value);
+  if (video.muted && video.volume > 0) { video.muted = false; store.set('tr-muted', '0'); syncMuteUI(); }
+});
+btnStats.addEventListener('click', () => {
+  panel.hidden = !panel.hidden;
+  btnStats.setAttribute('aria-pressed', String(!panel.hidden));
+  if (!panel.hidden) sample();
+});
+if (!document.pictureInPictureEnabled) btnPip.hidden = true;
+btnPip.addEventListener('click', async () => {
+  try {
+    if (document.pictureInPictureElement) await document.exitPictureInPicture();
+    else if (state === 'live') await video.requestPictureInPicture();
+  } catch {}
+});
+function toggleFs() {
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+  else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+}
+btnFs.addEventListener('click', toggleFs);
+video.addEventListener('dblclick', toggleFs);
+
+if (CONFIG.discordInvite) { btnDiscord.href = CONFIG.discordInvite; btnDiscord.hidden = false; }
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
+  switch (e.key.toLowerCase()) {
+    case 'f': toggleFs(); break;
+    case 'm': btnMute.click(); break;
+    case 's': btnStats.click(); break;
+    case 'p': btnPip.click(); break;
+    case ' ': e.preventDefault(); if (video.paused) video.play().catch(() => {}); else video.pause(); break;
+  }
+});
+
+/* ---------- idle chrome ---------- */
+let idleT = null;
+function poke() {
+  document.body.classList.remove('idle');
+  clearTimeout(idleT);
+  if (state === 'live') idleT = setTimeout(() => document.body.classList.add('idle'), 2600);
+}
+['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, poke, { passive: true }));
+
+/* ---------- lifecycle ---------- */
+window.addEventListener('pagehide', teardown);
+document.addEventListener('visibilitychange', () => {
+  // Coming back to a tab that dropped while hidden: check immediately.
+  if (!document.hidden && state === 'offline' && countdown > 1) { countdown = 0; }
+});
+
+setState('offline', 'OFFLINE', 'Checking for a stream.');
+attempt();
+</script>
+</body>
+</html>
