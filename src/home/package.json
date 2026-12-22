@@ -1,17 +1,11 @@
 {
-  "name": "build",
-  "version": "1.0.0",
-  "main": "index.js",
+  "name": "thetopresult-home",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "esbuild main.js --bundle --minify --format=esm --target=es2021 --outfile=../../assets/home/main.js && esbuild solver.js --bundle --minify --format=iife --target=es2021 --outfile=../../assets/home/solver.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "esbuild": "^0.28.2",
-    "playwright-core": "^1.66.1",
-    "three": "^0.188.0"
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

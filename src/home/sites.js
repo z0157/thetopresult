@@ -1,93 +1,73 @@
-// The six sample sites, and how each piece of them is drawn.
-export const THEMES = [
- {id:'bakery',label:'Bakery',name:'Your Bakery',font:'"Bagel Fat One"',wt:400,lh:.92,ground:'#f79fc0',ink:'#40091f',
-  page:'#fff4ec',r:.42,head:['#e23d2e','#fff1e2'],tag:'Baked this morning. Gone by three.',nav:['#40091f','#ffd9e6'],menu:['Bread','Cakes','Visit'],
-  btn:['Order a cake','#40091f','#ffd9e6'],call:['#ffc53d','#40091f'],
-  c1:['Sourdough','Every morning','#ffd9e6','#40091f'],c2:['Birthday cakes','Two days’ notice','#ffc53d','#40091f'],hours:['7 to 3','Tuesday to Sunday','#fff','#e23d2e'],map:['#bfe3c0','#fff','#e23d2e']},
- {id:'barber',label:'Barbershop',name:'Your Barbershop',font:'"Bevan"',wt:400,lh:1.02,ground:'#86b6ff',ink:'#081a4a',
-  page:'#f3ead6',r:.1,head:['#0f2f8a','#f8edd5'],tag:'Sharp cuts. No appointment needed.',nav:['#c92a2a','#fff3dd'],menu:['Cuts','Shaves','Find us'],
-  btn:['Book a chair','#c92a2a','#fff3dd'],call:['#081a4a','#f3ead6'],
-  c1:['Haircut','Walk in any day','#fff','#0f2f8a'],c2:['Hot towel shave','Thirty minutes','#c92a2a','#fff3dd'],hours:['9 to 7','Monday to Saturday','#0f2f8a','#f8edd5'],map:['#d8cba9','#fff8e8','#c92a2a']},
- {id:'dentist',label:'Dentist',name:'Your Dental Practice',font:'"Fredoka"',wt:600,lh:.98,ground:'#7fdcc0',ink:'#04332c',
-  page:'#ffffff',r:.62,head:['#d9f6ec','#04524a'],tag:'Gentle care for nervous people.',nav:['#ffffff','#04524a'],menu:['Care','Team','New here?'],
-  btn:['Book a visit','#ff6f59','#ffffff'],call:['#04524a','#d9f6ec'],
-  c1:['Check-ups','Same-week visits','#fff0c9','#04332c'],c2:['Whitening','One hour','#cfe6ff','#0b3563'],hours:['8 to 6','Monday to Friday','#04524a','#d9f6ec'],map:['#d9f6ec','#fff','#ff6f59']},
- {id:'garage',label:'Garage',name:'Your Garage',font:'"Anton"',wt:400,lh:1.06,up:1,ground:'#ff8b3d',ink:'#2a0f00',
-  page:'#23262b',r:.05,head:['#ffd21f','#17181b'],tag:'Fixed right. Quoted first.',nav:['#17181b','#ffd21f'],menu:['Repairs','Tires','Quote'],
-  btn:['Get a quote','#f04a1d','#fff'],call:['#f4f4f0','#17181b'],
-  c1:['Brakes','Checked for free','#3a3f47','#fff'],c2:['Oil change','While you wait','#f4f4f0','#17181b'],hours:['8 to 5','Monday to Friday','#f04a1d','#fff'],map:['#4a5059','#7a828e','#ffd21f']},
- {id:'restaurant',label:'Restaurant',name:'Your Restaurant',font:'"Gloock"',wt:400,lh:1,ground:'#bccb52',ink:'#1e2705',
-  page:'#123a2a',r:.24,head:['#f3e3c8','#123a2a'],tag:'Long dinners, short menu.',nav:['#0c2a1e','#f3e3c8'],menu:['Menu','Wine','Parties'],
-  btn:['Book a table','#e8542f','#fff4e4'],call:['#bccb52','#123a2a'],
-  c1:['Dinner','Changes weekly','#d98fa5','#33101c'],c2:['Sunday lunch','Bring everyone','#bccb52','#123a2a'],hours:['5 till late','Wednesday to Sunday','#e8542f','#fff4e4'],map:['#2c5a45','#5d8a72','#f3e3c8']},
- {id:'gym',label:'Gym',name:'Your Gym',font:'"Rubik Mono One"',wt:400,lh:1.04,up:1,ground:'#b9a8f7',ink:'#1a0d47',
-  page:'#e9e6f5',r:.3,head:['#3b1fd1','#ffffff'],tag:'First week is free.',nav:['#1a0d47','#ffffff'],menu:['Classes','Coaches','Join'],
-  btn:['Try a class','#ff4f7b','#ffffff'],call:['#ffffff','#1a0d47'],
-  c1:['Strength','Six a day','#1a0d47','#fff'],c2:['Open gym','All hours','#c8f04c','#1a0d47'],hours:['5 to 11','Every day','#ffffff','#3b1fd1'],map:['#cfc6f5','#fff','#ff4f7b']}
-];
-// left, top, width, height in page units. z = how far the piece floats when pulled apart.
-export const DESK={w:12,h:8.05}, PHONE={w:4.4,h:9};
-export const TILES=[
- {k:'base', d:[0,0,12,8.05],       p:[0,0,4.4,9],         z:0},
- {k:'nav',  d:[.3,.3,11.4,.8],     p:[.2,.25,4,.66],      z:1.5},
- {k:'head', d:[.3,1.3,6.3,3.6],    p:[.2,1.08,4,2.25],    z:2.5},
- {k:'photo',d:[6.8,1.3,4.9,4.4],   p:[.2,3.5,4,2.1],      z:1.1},
- {k:'btn',  d:[.3,5.1,3.05,.9],    p:[.2,5.77,1.93,.72],  z:3.5},
- {k:'call', d:[3.55,5.1,3.05,.9],  p:[2.27,5.77,1.93,.72],z:2.9},
- {k:'c1',   d:[.3,6.2,3.05,1.55],  p:[.2,6.66,1.93,1.02], z:1.7},
- {k:'c2',   d:[3.55,6.2,3.05,1.55],p:[2.27,6.66,1.93,1.02],z:2.2},
- {k:'hours',d:[6.8,5.9,2.35,1.85], p:[.2,7.85,1.93,.95],  z:1.9},
- {k:'map',  d:[9.35,5.9,2.35,1.85],p:[2.27,7.85,1.93,.95],z:1.4}
-];
-const UI='"Instrument Sans",sans-serif', imgs={};
-export const loadImg=id=>imgs[id]||(imgs[id]=new Promise(r=>{const i=new Image;i.onload=()=>{imgs[id+'!']=i;r(i)};i.onerror=()=>r(null);i.src='/assets/home/'+id+'.webp'}));
-export const ready=t=>Promise.all([loadImg(t.id),loadImg(t.id+'2'),document.fonts.load(`${t.wt} 40px ${t.font}`,'Your'),document.fonts.load('600 40px "Instrument Sans"','Your')]).catch(()=>{});
-export const colour=(t,k)=>k=='base'?t.page:k=='photo'?t.nav[0]:k=='c1'||k=='c2'||k=='hours'?t[k][2]:k=='btn'?t.btn[1]:t[k][0];
+// Six sample sites, drawn at any size, each with a desktop and a phone layout. Units: 900 x 1000, or 450 x 920 on a phone.
+export const FONTS='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Outfit:wght@400;500&family=Saira+Extra+Condensed:wght@700&family=Italiana&family=Kanit:ital,wght@1,700&family=Newsreader:opsz,wght@6..72,400&display=block';
+export const FACES=['500 40px "Bodoni Moda"','500 40px Outfit','400 40px Outfit','700 40px "Saira Extra Condensed"','400 40px Italiana','italic 700 40px Kanit','400 40px Newsreader'];
+export const SIZE={desk:[900,1000],phone:[450,920]};
+const UI='Archivo, "Helvetica Neue", sans-serif';
+let c;
+const text=(s,x,y,z,col,o={})=>{c.fillStyle=col;c.textAlign=o.a||'left';c.font=`${o.w||500} ${z}px ${o.f||UI}`;if('letterSpacing' in c)c.letterSpacing=`${(o.t||0)*z}px`;c.fillText(s,x,y);const w=c.measureText(s).width;if('letterSpacing' in c)c.letterSpacing='0px';return w};
+const box=(x,y,w,h,col,r=0)=>{c.fillStyle=col;c.beginPath();r?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill()};
+const rule=(x,y,w,col,t=1.5)=>box(x,y,w,t,col);
+const btn=(s,x,y,w,h,bg,fg,r=0,z=20,f,wt=600)=>{box(x,y,w,h,bg,r);text(s,x+w/2,y+h/2+z*.35,z,fg,{a:'center',w:wt,f})};
+// the name in the header: shrinks a little, then shortens, so it never runs into the menu
+const logo=(s,x,y,z,col,o,max)=>{const wide=k=>{c.font=`${o.w||500} ${k}px ${o.f||UI}`;return c.measureText(s).width};let k=z;while(k>z*.8&&wide(k)>max)k-=.5;
+  if(wide(k)>max){let t=s;while(t.length>1&&(s=t.trim()+'…',wide(k)>max))t=t.slice(0,-1)}text(s,x,y,k,col,o)};
+const pic=(im,x,y,w,h,o={})=>{c.save();c.beginPath();o.circle?c.arc(x+w/2,y+h/2,w/2,0,7):c.roundRect(x,y,w,h,o.r||0);c.clip();
+  if(im){const k=Math.max(w/im.width,h/im.height)*(o.z||1),W=im.width*k,H=im.height*k;c.drawImage(im,x+(w-W)*(o.x??.5),y+(h-H)*(o.y??.5),W,H)}else{c.fillStyle='#345';c.fillRect(x,y,w,h)}
+  if(o.fade){const g=c.createLinearGradient(0,y,0,y+h);o.fade.forEach(([p,s])=>g.addColorStop(p,s));c.fillStyle=g;c.fillRect(x,y,w,h)}c.restore()};
+// biggest type that fits: tries every way of breaking the name into lines
+export function fit(g,s,font,wt,w,h,lh,max=1e4,tr=0,style=''){
+  const words=s.split(/\s+/).filter(Boolean),n=Math.min(words.length,8);let best={z:0,l:[s]};g.font=`${style} ${wt} 100px ${font}`;if('letterSpacing' in g)g.letterSpacing=`${tr*100}px`;
+  for(let m=0;m<1<<Math.max(0,n-1);m++){const L=[[]];words.forEach((x,i)=>{L[L.length-1].push(x);if(i<n-1&&m>>i&1)L.push([])});const l=L.map(a=>a.join(' ')),mw=Math.max(...l.map(x=>g.measureText(x).width));
+    const z=Math.min(w/mw*100,h/(l.length*lh),max);if(z>best.z*1.001)best={z,l}}
+  if('letterSpacing' in g)g.letterSpacing='0px';return best;}
+const title=(s,x,y,w,h,col,o)=>{const F=fit(c,s,o.f,o.w,w,h,o.lh,o.max,o.t||0,o.s||''),b=F.l.length*F.z*o.lh,y0=o.bottom?y+h-b:o.mid?y+(h-b)/2:y;c.fillStyle=col;c.textAlign=o.a||'left';c.font=`${o.s||''} ${o.w} ${F.z}px ${o.f}`;if('letterSpacing' in c)c.letterSpacing=`${(o.t||0)*F.z}px`;
+  F.l.forEach((l,i)=>c.fillText(l,x-F.z*(o.pull??.03),y0+F.z*(o.asc+i*o.lh)));if('letterSpacing' in c)c.letterSpacing='0px';return {z:F.z,h:b,y:y0}};
 
-function fit(c,s,font,wt,w,h,lh,max){
-  const words=s.split(/\s+/).filter(Boolean);let best={z:0,l:[s]};
-  const n=words.length;
-  for(let m=0;m<1<<Math.max(0,Math.min(n,7)-1);m++){
-    const l=[[]];words.forEach((x,i)=>{l[l.length-1].push(x);if(m>>i&1&&i<n-1)l.push([])});
-    const L=l.map(a=>a.join(' '));c.font=`${wt} 100px ${font}`;
-    const mw=Math.max(...L.map(x=>c.measureText(x).width));
-    const z=Math.min(w/mw*100,h/(L.length*lh),max);if(z>best.z)best={z,l:L};
-  }
-  return best;
-}
-const cover=(c,i,w,h)=>{if(!i)return;const s=Math.max(w/i.width,h/i.height);c.drawImage(i,(w-i.width*s)/2,(h-i.height*s)/2,i.width*s,i.height*s)};
-const ell=(c,s,w)=>{if(c.measureText(s).width<=w)return s;while(s.length>1&&c.measureText(s+'…').width>w)s=s.slice(0,-1);return s.trim()+'…'};
-
-export function draw(c,k,t,name,W,H,u,phone){ // W,H pixels; u pixels per page unit
-  c.fillStyle=colour(t,k);c.fillRect(0,0,W,H);c.textBaseline='alphabetic';c.textAlign='left';
-  name=(name||'').trim()||t.name;const N=t.up?name.toUpperCase():name;
-  if(k=='nav'){
-    c.fillStyle=t.nav[1];const pad=H*.42;c.font=`${t.wt} ${H*.42}px ${t.font}`;
-    c.fillText(ell(c,N,W*(phone?.72:.46)),pad,H*.65);
-    if(phone){for(let i=0;i<3;i++)c.fillRect(W-pad-H*.42,H*(.34+i*.14),H*.42,H*.055)}
-    else{c.font=`600 ${H*.27}px ${UI}`;c.textAlign='right';let x=W-pad;[...t.menu].reverse().forEach(m=>{c.fillText(m,x,H*.6);x-=c.measureText(m).width+H*.55})}
-  }else if(k=='head'){
-    const p=u*(phone?.24:.38),tz=u*(phone?.215:.29),ah=H-p*2-tz*1.9,f=fit(c,N,t.font,t.wt,W-p*2,ah,t.lh,u*(phone?1.15:1.75));
-    c.fillStyle=t.head[1];c.font=`${t.wt} ${f.z}px ${t.font}`;
-    f.l.forEach((l,i)=>c.fillText(l,p-f.z*.03,p+f.z*(.8*Math.min(1,t.lh)+i*t.lh)));
-    c.font=`600 ${tz}px ${UI}`;c.fillText(t.tag,p,H-p);
-  }else if(k=='photo')cover(c,imgs[t.id+'!'],W,H);
-  else if(k=='btn'||k=='call'){
-    c.fillStyle=k=='btn'?t.btn[2]:t.call[1];c.textAlign='center';c.font=`600 ${H*.36}px ${UI}`;c.fillText(k=='btn'?t.btn[0]:'Tap to call',W/2,H*.625);
-  }else if(k=='c1'||k=='c2'||k=='hours'){
-    const a=t[k],p=H*.15;c.fillStyle=a[3];
-    const s=t.up?a[0].toUpperCase():a[0],f=fit(c,s,t.font,t.wt,W-p*2,H*.5,t.lh,H*(k=='hours'?.34:.29));
-    c.font=`${t.wt} ${f.z}px ${t.font}`;f.l.forEach((l,i)=>c.fillText(l,p,p+f.z*(.82+i*t.lh)));
-    let z=Math.min(H*.145,W*.095);c.font=`600 ${z}px ${UI}`;z*=Math.min(1,(W-p*2)/c.measureText(a[1]).width);c.font=`600 ${z}px ${UI}`;c.fillText(a[1],p,H-p);
-  }else if(k=='map'){
-    c.strokeStyle=t.map[1];c.lineCap='round';
-    [[-.1,.75,1.1,.35,.11],[.3,-.1,.62,1.1,.09],[.75,-.1,.9,1.1,.05],[-.1,.25,1.1,.02,.05],[-.1,1.02,1.1,.7,.05]].forEach(([a,b,x,y,l])=>{c.lineWidth=l*H;c.beginPath();c.moveTo(a*W,b*H);c.lineTo(x*W,y*H);c.stroke()});
-    c.fillStyle=t.map[2];const x=W*.47,y=H*.4,r=H*.15;c.beginPath();c.arc(x,y,r,Math.PI*.85,Math.PI*.15);c.lineTo(x,y+r*2.1);c.closePath();c.fill();
-    c.fillStyle=t.map[0];c.beginPath();c.arc(x,y,r*.4,0,7);c.fill();
-  }
-}
-export function composite(cv,t,name,px=1200,phone=false){
-  const P=phone?PHONE:DESK,u=px/P.w,c=cv.getContext('2d');cv.width=px;cv.height=Math.round(P.h*u);
-  TILES.forEach(q=>{const [x,y,w,h]=(phone?q.p:q.d).map(v=>v*u),r=q.k=='base'?0:Math.min(t.r*u*(phone?.6:1),h/2,w/2);
-    c.save();c.translate(x,y);c.beginPath();c.roundRect(0,0,w,h,r);c.clip();draw(c,q.k,t,name,w,h,u,phone);c.restore()});
-}
+export const KINDS=[
+{id:'restaurant',label:'Restaurant',name:'Your Restaurant',say:'Tonight’s menu first, and a table one tap away.',
+ draw(n,im,p){const bg='#06222a',ice='#e6f5ef',dim='#8fbdb9',f='"Bodoni Moda",serif';box(0,0,900,1000,bg);
+  if(p){pic(im,0,0,450,560,{x:.5,y:.6,fade:[[0,'#06222a66'],[.35,'#06222a00'],[.9,'#06222aff']]});logo(n,26,44,20,ice,{f},340);for(let i=0;i<2;i++)rule(396,32+i*10,28,ice,2);
+    title(n,26,330,398,220,ice,{f,w:500,lh:.94,asc:.8,max:104,t:-.02,bottom:1});text('Tonight',26,622,30,ice,{f});['Oysters on ice','Brown crab toast','Turbot, seaweed butter'].forEach((s,i)=>{rule(26,644+i*46,398,'#1d4a50');text(s,26,674+i*46,19,dim)});
+    btn('Book a table',26,806,398,72,'#c8f3e4',bg,0,22);return}
+  logo(n,44,58,25,ice,{f},470);['Menu','Wine','Private rooms'].reduceRight((x,s)=>x-text(s,x,57,18,ice,{a:'right'})-34,856);
+  pic(im,44,92,812,500,{x:.5,y:.72,fade:[[.3,'#06222a00'],[.95,'#06222aff']]});const t=title(n,44,430,812,270,ice,{f,w:500,lh:.9,asc:.78,max:196,t:-.025,mid:1});
+  const y=Math.max(760,t.y+t.h+62);text('Tonight',44,y,34,ice,{f});['Oysters on ice','Brown crab toast','Turbot, seaweed butter'].forEach((s,i)=>{const q=y-26+i*48;rule(300,q,270,'#1d4a50');text(s,300,q+31,19,dim)});
+  text('From five,',620,y,20,ice);text('Wednesday to Sunday',620,y+28,20,ice);btn('Book a table',620,y+56,236,64,'#c8f3e4',bg,0,20)}},
+{id:'dentist',label:'Dentist',name:'Your Dental Practice',say:'Calm from the first second, with booking always in reach.',
+ draw(n,im,p){const bg='#e6f3fb',ink='#083a66',f='Outfit,sans-serif';box(0,0,900,1000,bg);
+  if(p){pic(im,60,300,470,470,{circle:1,x:.72});logo(n,26,46,20,ink,{f,w:500},340);for(let i=0;i<2;i++)box(396,32+i*11,28,4,ink,2);title(n,26,92,398,230,ink,{f,w:500,lh:.96,asc:.8,max:84,t:-.045});
+    box(26,664,250,92,'#ffffff',26);text('Next free visit',50,702,18,'#5b86a6');text('Tomorrow, 9.40',50,732,24,ink,{f,w:500});btn('Book a visit',26,800,398,74,ink,'#fff',37,22,f,500);return}
+  pic(im,330,150,700,700,{circle:1,x:.78});logo(n,48,64,24,ink,{f,w:500},500);['Care','Our team','New here?'].reduceRight((x,s)=>x-text(s,x,62,19,ink,{a:'right',f,w:500})-36,852);
+  title(n,48,128,640,400,ink,{f,w:500,lh:.93,asc:.79,max:150,t:-.05});btn('Book a visit',48,590,220,70,ink,'#fff',35,21,f,500);
+  [['Check-ups','Same week'],['Whitening','One hour'],['Children','Welcome from one']].forEach(([a,b],i)=>{box(48+i*272,800,258,142,'#ffffff',34);text(a,76+i*272,862,29,ink,{f,w:500,t:-.02});text(b,76+i*272,902,19,'#5b86a6',{f,w:400})})}},
+{id:'electrician',label:'Electrician',name:'Your Electricians',say:'Says what you fix and how fast you answer.',
+ draw(n,im,p){const co='#0a3cf0',f='"Saira Extra Condensed",sans-serif',N=n.toUpperCase();box(0,0,900,1000,'#f1f6ff');
+  if(p){pic(im,0,0,450,640,{x:.66,y:.2,z:1.02,fade:[[0,'#0a3cf0'],[.3,'#0a3cf0d8'],[.72,'#0a3cf000']]});logo(N,26,48,28,'#fff',{f,w:700},340);for(let i=0;i<3;i++)rule(394,28+i*9,30,'#fff',3);title(N,26,84,398,300,'#fff',{f,w:700,lh:.84,asc:.79,max:150,t:-.012});
+    ['Rewires','Fuse boards','Car chargers'].forEach((s,i)=>{text(s.toUpperCase(),26,690+i*42,34,'#04174d',{f,w:700});rule(26,701+i*42,398,'#b9cdf5')});btn('Call now',0,834,450,86,co,'#fff',0,26);return}
+  pic(im,0,0,900,700,{x:0,y:.42,z:1.22});{const g=c.createLinearGradient(0,0,780,0);g.addColorStop(0,'#0a3cf0');g.addColorStop(.62,'#0a3cf0b8');g.addColorStop(1,'#0a3cf000');c.fillStyle=g;c.fillRect(0,0,900,700)}logo(N,44,62,32,'#fff',{f,w:700},520);['Work','Prices','Areas'].reduceRight((x,s)=>x-text(s,x,60,19,'#fff',{a:'right',w:600})-34,856);
+  title(N,44,104,600,430,'#fff',{f,w:700,lh:.82,asc:.78,max:262,t:-.015});box(44,560,300,64,'#fff');text('Free this afternoon',64,600,22,'#04174d',{w:600});
+  ['Rewires','Fuse boards','Car chargers'].forEach((s,i)=>{const x=44+i*204;text(s.toUpperCase(),x,778,42,'#04174d',{f,w:700});rule(x,796,184,'#04174d',3);['Whole house or','Swapped in','Fitted and'].slice(i,i+1).forEach(q=>text(q,x,832,18,'#3a5596'));['Whole house or one room','Swapped in a morning','Fitted and certified'].slice(i,i+1)});
+  [['one room'],['a morning'],['certified']].forEach((q,i)=>text(q[0],44+i*204,856,18,'#3a5596'));box(656,700,244,300,co);text('Call',684,776,54,'#fff',{f,w:700});text('now',684,822,54,'#fff',{f,w:700});text('We pick up.',684,956,20,'#c9d8ff')}},
+{id:'salon',label:'Hair salon',name:'Your Salon',say:'A mood, a price list and a way to book. Nothing else.',
+ draw(n,im,p){const bg='#dde2e8',ink='#0b0e13',f='Italiana,serif';box(0,0,900,1000,bg);const L=(n.match(/[\p{L}\p{N}]/u)||['S'])[0].toUpperCase();
+  const chrome=(x,y,z)=>{const g=c.createLinearGradient(0,y-z*.8,0,y);[[0,'#7f8c9b'],[.07,'#ffffff'],[.28,'#aeb9c6'],[.46,'#f7fafd'],[.5,'#4b5664'],[.56,'#97a4b3'],[.8,'#eef3f8'],[1,'#7b8896']].forEach(([a,b])=>g.addColorStop(a,b));c.fillStyle=g;c.textAlign='left';c.font=`400 ${z}px ${f}`;c.fillText(L,x,y)};
+  if(p){pic(im,120,84,330,410,{x:.12});chrome(4,506,500);logo(n,26,50,21,ink,{f},340);for(let i=0;i<2;i++)rule(396,36+i*10,28,ink,1.6);title(n,26,520,398,120,ink,{f,w:400,lh:.98,asc:.82,max:74});[['Cut','45 min'],['Colour','90 min'],['Blow-dry','30 min']].forEach(([a,b],i)=>{rule(26,668+i*46,398,'#0b0e1333');text(a,26,699+i*46,20,ink);text(b,424,699+i*46,20,'#5b6673',{a:'right'})});btn('Book a chair',26,820,398,70,ink,'#fff',0,21);return}
+  pic(im,430,100,470,560,{x:.1});chrome(18,690,790);logo(n,44,62,26,ink,{f},480);['Services','Stylists','Visit'].reduceRight((x,s)=>x-text(s,x,60,18,ink,{a:'right'})-32,856);
+  title(n,44,716,430,230,ink,{f,w:400,lh:.95,asc:.82,max:104,mid:1});[['Cut','45 min'],['Colour','90 min'],['Blow-dry','30 min']].forEach(([a,b],i)=>{rule(520,700+i*50,336,'#0b0e1344');text(a,520,734+i*50,21,ink);text(b,856,734+i*50,21,'#5b6673',{a:'right'})});btn('Book a chair',520,868,336,70,ink,'#fff',0,20)}},
+{id:'gym',label:'Gym',name:'Your Gym',say:'Energy up top, the timetable right under it.',
+ draw(n,im,p){const bg='#050820',el='#2f4dff',ice='#dfe7ff',f='Kanit,sans-serif',N=n.toUpperCase();box(0,0,900,1000,bg);
+  const slab=(x,y,w,h,k,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(x+k,y);c.lineTo(x+w,y);c.lineTo(x+w-k,y+h);c.lineTo(x,y+h);c.fill()};
+  if(p){pic(im,0,0,450,600,{x:.55,fade:[[.3,'#05082000'],[1,'#050820ff']]});logo(N,26,48,22,'#fff',{f,w:'italic 700'},330);for(let i=0;i<3;i++)rule(398-i*4,30+i*9,26,'#fff',3);title(N,26,290,398,250,'#fff',{f,w:700,s:'italic',lh:.86,asc:.78,max:128,t:-.03,bottom:1});
+    slab(-30,566,400,66,22,el);text('First week free',26,609,27,'#fff',{f,w:'italic 700'});[['06.00','Strength'],['12.15','Conditioning'],['18.30','Open floor']].forEach(([a,b],i)=>{text(a,26,684+i*42,22,'#7f93ff',{w:600});text(b,118,684+i*42,22,ice,{w:600})});btn('Try a class',26,814,398,74,ice,bg,0,22);return}
+  pic(im,0,0,900,720,{x:.6,y:.35,fade:[[.35,'#05082000'],[1,'#050820ff']]});logo(N,44,64,27,'#fff',{f,w:'italic 700'},480);['Classes','Coaches','Prices'].reduceRight((x,s)=>x-text(s,x,60,19,'#fff',{a:'right',w:600})-34,856);
+  title(N,44,250,812,400,'#fff',{f,w:700,s:'italic',lh:.83,asc:.77,max:270,t:-.035,bottom:1});slab(-40,676,470,84,30,el);text('First week free',44,730,36,'#fff',{f,w:'italic 700'});
+  [['06.00','Strength'],['12.15','Conditioning'],['18.30','Open floor']].forEach(([a,b],i)=>{text(a,44+i*200,848,24,'#7f93ff',{w:600});text(b,44+i*200,882,24,ice,{w:600})});btn('Try a class',648,816,208,82,ice,bg,0,22)}},
+{id:'law',label:'Law firm',name:'Your Law Firm',say:'Quiet, plain-spoken and easy to call.',
+ draw(n,im,p){const bg='#f1f6f9',ink='#0c2333',f='Newsreader,serif';box(0,0,900,1000,bg);
+  if(p){pic(im,0,0,450,330,{y:.45});title(n,26,372,398,190,ink,{f,w:400,lh:.95,asc:.76,max:86,t:-.035});text('Clear advice, in plain words.',26,604,23,'#4b6a7e',{f,w:400});['Property','Family','Business','Wills'].forEach((s,i)=>{const x=26+(i%2)*204,y=636+(i>>1)*62;rule(x,y,194,'#0c233333');text(s,x,y+38,25,ink,{f,w:400})});btn('Ask a question',26,806,398,72,ink,'#fff',0,21);return}
+  pic(im,560,0,340,1000,{x:.42,z:1.12});logo(n,44,60,24,ink,{f,w:400},480);title(n,44,120,488,370,ink,{f,w:400,lh:.9,asc:.75,max:148,t:-.045});text('Clear advice,',44,556,32,'#4b6a7e',{f,w:400});text('in plain words.',44,594,32,'#4b6a7e',{f,w:400});
+  ['Property','Family','Business','Wills'].forEach((s,i)=>{const x=44+(i%2)*238,y=676+(i>>1)*78;rule(x,y,218,'#0c233344');text(s,x,y+46,32,ink,{f,w:400,t:-.02})});btn('Ask a question',44,868,218,72,ink,'#fff',0,20)}}
+];
+const imgs={},load=(src,left)=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>left?setTimeout(()=>r(load(src,left-1)),700*(4-left)):r(null);i.src=src});
+export const photo=id=>imgs[id]||(imgs[id]=load((photo.base||'/assets/home/')+id+'.webp',3));
+export async function paint(cv,kind,name,phone,px){const [w,h]=phone?SIZE.phone:SIZE.desk,im=await photo(kind.id),n=(name||'').trim()||kind.name;cv.width=px;cv.height=Math.round(px*h/w);c=cv.getContext('2d');c.save();c.scale(px/w,px/w);c.textBaseline='alphabetic';kind.draw(n,im,phone);c.restore();return cv}
