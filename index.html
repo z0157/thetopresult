@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Top Result: websites for businesses</title>
-<meta name="description" content="We design, build and look after websites for businesses. $97 a month, no setup fee, no contract, and you see yours finished before you pay.">
+<meta name="description" content="We design, build and look after websites for businesses, and connect them to the software you already use. See yours finished before you pay.">
 <link rel="canonical" href="https://thetopresult.com/">
 <meta name="theme-color" content="#06123a">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thetopresult.com/">
 <meta property="og:title" content="Websites for businesses">
-<meta property="og:description" content="Type your business name and watch light turn into it, then into a finished website. $97 a month, everything included.">
+<meta property="og:description" content="Type your business name and watch light turn into it, then into a finished website you see before paying.">
 <meta property="og:image" content="https://thetopresult.com/assets/home/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="modulepreload" href="/assets/home/main.js?v=2">
+<script>addEventListener('error',e=>{const c=document.documentElement.classList;if(/assets\/home/.test(e.filename)&&!c.contains('live'))c.add('flat')})</script><!-- a page script that fails leaves the still version -->
+<link rel="modulepreload" href="/assets/home/main.js?v=3">
 <style>
-:root{--night:#050b24;--navy:#081a4e;--blue:#1747ff;--sky:#8fc6ff;--ice:#e9f3fc;--pad:clamp(20px,3.3vw,56px);--fg:#fff;--soft:#c3dbff;--round:10px}
+:root{--night:#050b24;--navy:#081a4e;--blue:#1747ff;--deep:#0b2bc0;--sky:#8fc6ff;--ice:#e9f3fc;--pad:clamp(20px,3.3vw,56px);--fg:#fff;--soft:#c3dbff;--round:10px}
 *{box-sizing:border-box;margin:0}
 html{background:var(--night);-webkit-text-size-adjust:100%}
 body{font:400 18px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--fg);overflow-x:clip;background:radial-gradient(120% 60% at 30% 38%,#1c6bff 0,#0a2a8c 38%,#050b24 80%) fixed}
@@ -37,10 +38,12 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 button,input{font:inherit;color:inherit}
 ul,ol{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+.day :focus-visible,#ask :focus-visible{outline-color:var(--navy)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .day{--fg:#081a4e;--soft:#2c4378}
 
-header{position:fixed;z-index:5;left:0;right:0;top:0;padding:calc(18px + env(safe-area-inset-top)) var(--pad) 18px;display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);color:var(--fg);transition:color .5s;pointer-events:none}
+header{position:fixed;z-index:5;left:0;right:0;top:0;padding:calc(18px + env(safe-area-inset-top)) var(--pad) 18px;display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);color:var(--fg);text-shadow:0 0 14px rgba(4,12,44,.55);transition:color .5s;pointer-events:none}
+.day header,header .btn{text-shadow:none}
 header>*{pointer-events:auto}
 .mark{font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 nav{display:flex;gap:inherit}
@@ -63,7 +66,7 @@ form{margin-top:22px;width:min(100%,440px)}
 label{display:block;font-weight:600;margin-bottom:9px}
 input{width:100%;height:66px;padding:0 22px;font-size:22px;font-weight:500;letter-spacing:-.01em;border:0;border-radius:var(--round);background:rgba(40,84,190,.5);box-shadow:inset 0 0 0 1px rgba(190,224,255,.42),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -10px 22px -12px rgba(127,196,255,.75);transition:background-color .25s}
 input::placeholder{color:#cfe3ff;opacity:.85}
-input:focus{outline:none;background:rgba(56,108,226,.62);box-shadow:inset 0 0 0 2px #dff0ff,inset 0 -10px 22px -12px rgba(127,196,255,.9)}
+input:focus{outline:2px solid transparent;outline-offset:2px;background:rgba(56,108,226,.62);box-shadow:inset 0 0 0 2px #dff0ff,inset 0 -10px 22px -12px rgba(127,196,255,.9)}
 
 #made{height:175vh}
 #made .hold{justify-content:flex-start;align-items:flex-end;padding-top:clamp(96px,13vh,150px)}
@@ -84,29 +87,49 @@ input:focus{outline:none;background:rgba(56,108,226,.62);box-shadow:inset 0 0 0 
 #phone .col{width:min(44vw,640px)}
 #phone .lead{margin-top:clamp(18px,2.6vh,28px);max-width:24em}
 
-#how{height:340vh}
-#how .hold,#price .hold{align-items:flex-end}
-#how .col{width:min(42vw,620px)}
-#how h2{margin-bottom:clamp(20px,4vh,44px)}
-#steps li{opacity:.42;transition:opacity .4s;padding:clamp(9px,1.5vh,16px) 0}
-#steps li.on{opacity:1}
-#steps p{margin-top:5px;max-width:31em}
+#how{height:360vh}
+#how .hold,#contact .hold{align-items:flex-end}
+#how .col{width:min(42vw,680px)}
+#how h2{font-size:clamp(46px,min(6.4vw,11.8vh),124px);margin-bottom:clamp(12px,3vh,38px)}
+#steps li{color:rgba(255,255,255,.58);transition:color .4s;padding:clamp(6px,1.4vh,16px) 0}
+#steps li.on{color:#fff}
+#steps p{margin-top:4px;max-width:33em;line-height:1.42}
 
-#price{height:200vh}
-#price .col{width:min(42vw,720px)}
-#price h2{font-size:clamp(54px,min(7vw,15vh),132px)}
-#price ul{margin:clamp(20px,3.6vh,38px) 0 clamp(24px,4vh,42px);font-size:clamp(18px,1.55vw,24px);line-height:1.3}
-#price li{padding:min(.36em,.8vh) 0}
+#connect{height:440vh}
+#connect .hold{justify-content:flex-end}
+#connect h2{font-size:clamp(40px,min(6vw,8.8vh),200px)}
+#connect .intro{margin-top:clamp(8px,1.4vh,18px)}
+#apps{margin:clamp(10px,1.7vh,22px) 0 clamp(10px,1.6vh,20px);font-weight:800;font-stretch:75%;letter-spacing:-.008em;line-height:1.16;font-size:clamp(15px,min(2.05vw,3.3vh),74px);text-rendering:geometricPrecision}
+#apps li{display:inline;color:#5b90f5;cursor:pointer;transition:color .3s}
+#apps i{display:inline-block;font-style:normal;white-space:nowrap;text-align:left;text-align-last:auto}
+#apps i::after,#apps li:not(:last-child) span:not(:has(i))::after{content:","}
+#apps li:last-child i:last-of-type::after{content:none}
+#apps.set{text-align:justify;text-align-last:justify}
+#apps li.on{color:#fff}
+#apps span:focus-visible{outline-width:2px;outline-offset:1px}
+#apps h3,#apps p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#why b{font-weight:700}
+#why b::after{content:":"}
+
+#contact{height:190vh}
+#contact .col{width:min(42vw,820px)}
+#contact h2{font-size:clamp(54px,min(7.6vw,16vh),150px)}
+#contact .lead{margin:clamp(16px,2.8vh,30px) 0 clamp(18px,3.4vh,36px);max-width:25em}
+.address{display:inline-block;font-weight:800;font-stretch:75%;letter-spacing:-.02em;line-height:1;max-width:100%;overflow-wrap:anywhere;font-size:clamp(32px,min(4.2vw,9vh),84px);color:var(--deep);text-decoration-thickness:.055em;text-underline-offset:.14em;transition:color .25s}
+.address:hover{color:var(--navy)}
 
 #ask{background:var(--ice);color:var(--navy);padding:0 var(--pad) clamp(80px,14vh,150px);display:grid;grid-template:auto 1fr/5fr 7fr;gap:clamp(20px,7vh,76px) var(--pad);min-height:100vh;z-index:2}
 #ask::before{content:"";grid-column:1/-1;position:sticky;top:0;z-index:1;height:calc(84px + env(safe-area-inset-top));margin:0 calc(-1*var(--pad));background:var(--ice)}
 details{border-top:2px solid var(--navy)}
 details:last-child{border-bottom:2px solid var(--navy)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:baseline;font-size:clamp(22px,2.1vw,33px);font-weight:600;letter-spacing:-.02em;line-height:1.15;padding:.72em 0}
+summary{cursor:pointer;list-style:none;position:relative;font-size:clamp(22px,2.1vw,33px);font-weight:600;letter-spacing:-.02em;line-height:1.15;padding:.72em calc(.62em + 24px) .72em 0}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:.62em;height:.62em;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
+summary::before,summary::after{content:"";position:absolute;background:currentColor;transition:transform .3s}
+summary::before{right:0;top:calc(1.32em - 1.5px);width:.62em;height:3px}
+summary::after{right:calc(.31em - 1.5px);top:1.01em;width:3px;height:.62em}
+details[open] summary::before,details[open] summary::after{transform:rotate(45deg)}
 summary:hover{color:var(--blue)}
+#ask summary,#ask a{scroll-margin:calc(96px + env(safe-area-inset-top)) 0 16px}
 details p{max-width:36em;padding-bottom:1.6em;font-size:19px}
 
 #start{--fg:#fff;--soft:#c3dbff}
@@ -120,28 +143,37 @@ footer{margin-top:clamp(28px,6vh,64px);font-size:16px;color:var(--soft)}
 #stills,.if-tall,.unlit{display:none}
 
 @media (max-width:760px){nav{display:none}}
+@media (max-width:600px){#ask{grid-template:auto auto 1fr/1fr;gap:clamp(20px,4vh,44px)}}
 @media (max-aspect-ratio:41/50){
-  .hold,#made .hold,#how .hold,#price .hold{justify-content:flex-end;align-items:stretch;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .hold,#made .hold,#how .hold,#contact .hold{justify-content:flex-end;align-items:stretch;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
   h2{font-size:clamp(46px,min(15.5vw,9.6vh),120px)}
   .lead,#top .lead{font-size:clamp(16px,min(4.5vw,2.25vh),26px)}
   #made .hold{justify-content:flex-start;padding-top:calc(84px + env(safe-area-inset-top))}
-  #made .col,#work .col,#phone .col,#how .col,#price .col{width:auto}
+  #made .col,#work .col,#phone .col,#how .col,#connect .col,#contact .col{width:auto}
   #kinds{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:26px}
-  #kinds button{font-size:clamp(30px,min(10.4vw,5.6vh),84px)}
+  #kinds button{font-size:clamp(30px,min(10.4vw,5.6vh),84px);white-space:normal}
   #work .ask{margin-bottom:8px}
   #work .ask span{display:none}
   #say{margin-top:12px;min-height:0;max-width:none;font-size:clamp(15px,min(4.3vw,2vh),24px)}
   #work .note{font-size:clamp(13px,min(3.6vw,1.7vh),19px)}
   #how h2{font-size:clamp(38px,min(12vw,7vh),96px);margin-bottom:12px}
   #steps{display:grid}
-  #steps li{grid-area:1/1;opacity:0;padding:0}
-  #price h2{font-size:clamp(44px,13.4vw,110px)}
-  #price ul{margin:12px 0 18px;font-size:clamp(15px,min(4.4vw,2.05vh),24px)}
-  #price li{padding:.2em 0}
+  #steps li{grid-area:1/1;color:inherit;opacity:0;transition:opacity .4s;padding:0}
+  #steps li.on{opacity:1}
+  #connect{--h:1vh}
+  @supports (height:1svh){#connect{--h:1svh}} /* the visible height, so the names leave the light its room when a phone's toolbar shows */
+  #connect h2{font-size:clamp(33px,min(11.4vw,5.6*var(--h)),92px)}
+  #connect .intro{margin-top:7px;font-size:clamp(14px,min(4.1vw,1.95*var(--h)),25px)}
+  #apps{margin:8px 0 9px;font-size:clamp(13px,min(4.1vw,2.05*var(--h)),34px);line-height:1.15}
+  #why{font-size:clamp(13.5px,min(4.1vw,1.95*var(--h)),25px);line-height:1.35;min-height:2.7em}
+  #contact h2{font-size:clamp(50px,min(17vw,10vh),140px)}
+  #contact .lead{margin:12px 0 16px}
+  .address{font-size:clamp(28px,9.1vw,80px)}
   #ask{grid-template:auto auto 1fr/1fr;gap:clamp(20px,4vh,44px)}
   footer{margin-top:20px}
   .if-wide{display:none}.if-tall{display:block}
 }
+@media (max-aspect-ratio:41/50) and (max-height:600px),(max-height:560px) and (min-aspect-ratio:41/50){html:not(.flat) #connect .intro{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}}
 @media (max-height:560px) and (min-aspect-ratio:41/50){
   nav{display:none}
   header{padding-block:12px}
@@ -151,16 +183,32 @@ footer{margin-top:clamp(28px,6vh,64px);font-size:16px;color:var(--soft)}
   .lead,#top .lead{font-size:15px}
   #top .lead{max-width:17em}
   form{margin-top:12px;width:270px}label{margin-bottom:5px;font-size:15px}input{height:46px;font-size:17px;padding:0 15px}
-  #work .ask,#work .note,#made .note{display:none}
+  html:not(.flat) :is(#work .ask,#work .note,#made .note){display:none}
   #kinds button{font-size:min(11.4vh,52px)}
   #say{margin-top:8px;min-height:0;font-size:15px}
   #how h2{margin-bottom:12px}
-  #steps li:not(.on){display:none}
-  #price ul{columns:2;column-gap:18px;font-size:14.5px;margin:12px 0 14px}
+  html:not(.flat) #steps li:not(.on){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #connect h2{font-size:clamp(26px,9.4vh,50px)}
+  #apps{font-size:clamp(12px,3.6vh,19px);margin:6px 0;line-height:1.14}
+  #why{font-size:14px;line-height:1.3}
+  #contact .lead{margin:10px 0 14px}
   #start .lead{margin:10px 0 14px}
-  #ask{gap:14px var(--pad)}
+  #ask{column-gap:var(--pad);row-gap:14px}
   #ask::before{height:60px}
   footer{margin-top:16px;font-size:14px}
+}
+@media (max-height:320px) and (min-aspect-ratio:41/50){ /* a phone on its side with its toolbar showing */
+  html:not(.flat) .hold,html:not(.flat) #made .hold{padding-top:52px;padding-bottom:10px}
+  html:not(.flat) #top .lead{font-size:14px;max-width:15em}
+  html:not(.flat) #how h2,html:not(.flat) #contact h2{font-size:clamp(28px,12.5vh,40px);margin-bottom:0}
+  html:not(.flat) #how h2{margin-bottom:6px}
+  html:not(.flat) #steps p{font-size:15px}
+  html:not(.flat) #made .lead{font-size:14px;margin-top:8px}
+  html:not(.flat) #kinds button{font-size:10vh}
+  html:not(.flat) #say{margin-top:5px}
+  html:not(.flat) #contact .lead,html:not(.flat) #start .lead{margin:7px 0 9px}
+  html:not(.flat) .address{font-size:clamp(24px,4.2vw,32px)}
+  html:not(.flat) footer{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -178,24 +226,33 @@ footer{margin-top:clamp(28px,6vh,64px);font-size:16px;color:var(--soft)}
 .flat .hold{position:static;padding-block:clamp(70px,12vh,140px)}
 .flat #top .hold{min-height:100svh}
 .flat .hold>*{width:auto!important;align-self:flex-start;max-width:900px}
-.flat #made .note,.flat #kinds,.flat #say{display:none}
+.flat #made .note,.flat #kinds,.flat #say,.flat #work .ask span{display:none}
 .flat #stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;max-width:none!important;align-self:stretch;margin-top:30px}
 .flat #stills canvas{width:100%;display:block;border-radius:4px}
-.flat #steps li{opacity:1;grid-area:auto;padding:12px 0}
+.flat #steps li{color:inherit;opacity:1;grid-area:auto;padding:12px 0}
+.flat #connect .col{max-width:1200px;align-self:stretch}
+.flat #apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 34px;font:inherit;font-size:18px;letter-spacing:0;text-align:left;margin-top:34px}
+.flat #apps li{display:block;color:#fff;cursor:auto}
+.flat #apps i:last-of-type::after,.flat #apps span::after{content:none!important}
+.flat #apps h3,.flat #apps p{position:static;width:auto;height:auto;clip-path:none;white-space:normal;overflow:visible}
+.flat #apps h3{margin-bottom:5px}
+.flat #apps p{margin-top:5px;font-size:16px;color:var(--soft)}
+.flat .address{color:var(--sky)}
+.flat .address:hover{color:#fff}
 </style>
-<noscript><style>#view,.lit,#made .note,#work{display:none}.unlit{display:block}header{position:absolute!important}#ask::before{position:static!important}.sr.big{position:static!important;width:auto;height:auto;clip-path:none;white-space:normal}h1{font-size:13vw}section,.hold{height:auto!important;position:static!important}#steps li{opacity:1!important;grid-area:auto!important}form{display:none}</style></noscript>
+<noscript><style>#view,.lit,#made .note,#work{display:none}.unlit{display:block}header{position:absolute!important}#ask::before{position:static!important}.sr.big{position:static!important;width:auto;height:auto;clip-path:none;white-space:normal}h1{font-size:13vw}section,.hold{height:auto!important;position:static!important}#steps li{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal!important}#steps li,#apps li{display:block!important;color:inherit!important;opacity:1!important;grid-area:auto!important}#apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:26px 34px;font:inherit;text-align:left}#apps li{display:block;color:#fff}#apps li span::after{content:none!important}#apps h3,#apps p{position:static;width:auto;height:auto;clip-path:none;white-space:normal}#apps p{color:var(--soft)}#apps h3{margin-bottom:5px}#apps{margin-top:34px}#connect .intro{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}.hold>*{width:auto!important;align-self:flex-start;max-width:900px}#connect .col{max-width:1200px;align-self:stretch}.address{color:var(--sky)}form{display:none}</style></noscript>
 </head>
 <body>
 <canvas id="view" aria-hidden="true"></canvas>
 <header>
   <a class="mark" href="#top">The Top Result</a>
-  <nav aria-label="Page"><a href="#work">Work</a><a href="#price">Price</a><a href="#ask">Questions</a></nav>
+  <nav aria-label="Page"><a href="#work">Work</a><a href="#connect">Integrations</a><a href="#contact">Pricing</a><a href="#ask">Questions</a></nav>
   <a class="btn" data-mail href="mailto:hello@thetopresult.com">Get my site</a>
 </header>
 <main>
 <section id="top"><div class="hold"><div class="col">
   <h1 class="sr big">Websites <span>for businesses</span></h1>
-  <p class="lead">We design, build and look after websites for businesses. $97 a month, and you see yours finished before you pay.</p>
+  <p class="lead">We design, build and look after websites for businesses, and connect them to the software you already use. You see yours finished before you pay.</p>
   <form id="ask-name"><label for="name">Type your business name</label><input id="name" type="text" maxlength="60" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Your business name"></form>
 </div></div></section>
 
@@ -231,32 +288,52 @@ footer{margin-top:clamp(28px,6vh,64px);font-size:16px;color:var(--soft)}
   <h2>How it comes together</h2>
   <ol id="steps">
     <li class="on"><h3>You tell us about the business</h3><p>What you do, where you are and how people reach you. It takes about ten minutes.</p></li>
-    <li><h3>We design and build it</h3><p>Every page, plus your Google and phone setup. It’s usually ready within a few days.</p></li>
+    <li><h3>We design and build it</h3><p>Every page, plus your Google and phone setup. The site itself is usually ready within a few days.</p></li>
     <li><h3>You see it finished, then decide</h3><p>You look over the real site before you pay anything.</p></li>
+    <li><h3>We connect your software</h3><p>The site works with what you already run: payments, bookings, customer records and the rest.</p></li>
   </ol>
 </div></div></section>
 
-<section id="price"><div class="hold"><div class="col">
-  <h2><span class="keep">$97 a month,</span> all in</h2>
-  <ul>
-    <li>Design, build and launch</li>
-    <li>Hosting, security and backups</li>
-    <li>Changes whenever you ask</li>
-    <li>Google and phone setup</li>
-    <li>No setup fee and no contract</li>
-    <li>Cancel any time and keep the site</li>
+<section id="connect"><div class="hold"><div class="col">
+  <h2>General business integrations</h2>
+  <p class="lead intro"><span class="if-wide">Your website can work with the software your business already runs on.</span> We connect every one of these.</p>
+  <ul id="apps">
+    <li><h3>Customers</h3> <span>Salesforce, HubSpot, Dynamics&nbsp;365, Zoho, Pipedrive</span> <p>Every inquiry from your site becomes a lead in your pipeline.</p></li>
+    <li><h3>Payments</h3> <span>Stripe, PayPal, Square, Apple&nbsp;Pay, Google&nbsp;Pay, Clover, Toast</span> <p>Take deposits, invoice payments and orders right on the page.</p></li>
+    <li><h3>Accounting</h3> <span>QuickBooks, Xero, Sage, FreshBooks, Wave</span> <p>Each sale lands in your books without retyping.</p></li>
+    <li><h3>Operations</h3> <span>SAP, Oracle, NetSuite, Epicor</span> <p>Customers see live order status, and new orders reach your system.</p></li>
+    <li><h3>Online store</h3> <span>Shopify, Amazon, WooCommerce, Etsy, eBay, BigCommerce</span> <p>Products and stock stay matched everywhere you sell.</p></li>
+    <li><h3>Shipping</h3> <span>UPS, FedEx, USPS, ShipStation</span> <p>Customers see delivery costs and follow their order on your site.</p></li>
+    <li><h3>Bookings</h3> <span>Calendly, Acuity&nbsp;Scheduling, OpenTable, Mindbody, Zocdoc</span> <p>Customers book appointments, classes and tables without calling.</p></li>
+    <li><h3>Marketing</h3> <span>Mailchimp, Klaviyo, Constant&nbsp;Contact, Brevo, Twilio</span> <p>Sign-ups join your list, then hear from you by email and text.</p></li>
+    <li><h3>Support</h3> <span>Zendesk, Intercom, ServiceNow, Freshdesk</span> <p>Every question from chat or forms becomes a tracked ticket.</p></li>
+    <li><h3>Teamwork</h3> <span>Microsoft&nbsp;365, Google&nbsp;Workspace, Slack, Microsoft&nbsp;Teams, Zoom</span> <p>Your team hears about new leads, orders and bookings right away.</p></li>
+    <li><h3>Projects</h3> <span>Jira, Asana, monday.com, Trello</span> <p>New requests from the site become tasks on your board.</p></li>
+    <li><h3>Hiring &amp; pay</h3> <span>Workday, ADP, Gusto, Rippling, Paychex, Indeed</span> <p>Open jobs appear on your site, and new hires go straight to payroll.</p></li>
+    <li><h3>Documents</h3> <span>Docusign, Dropbox, Google&nbsp;Drive, SharePoint, PandaDoc</span> <p>Contracts get signed online and files come from your storage.</p></li>
+    <li><h3>Sign-in</h3> <span>Okta, Microsoft&nbsp;Entra&nbsp;ID, Auth0</span> <p>Staff and customers log in with the account they already have.</p></li>
+    <li><h3>Reports</h3> <span>Power&nbsp;BI, Tableau, Snowflake, Google&nbsp;Analytics, Looker</span> <p>Site traffic and form data flow into the reports you already use.</p></li>
+    <li><h3>Reviews</h3> <span>Google&nbsp;Business&nbsp;Profile, Yelp, Facebook, Instagram, Trustpilot</span> <p>Your latest reviews and posts appear right on your site.</p></li>
   </ul>
-  <a class="btn large" data-mail href="mailto:hello@thetopresult.com">Get my site</a>
+  <p class="lead lit" id="why" aria-hidden="true"><b></b> <span></span></p>
+</div></div></section>
+
+<section id="contact"><div class="hold"><div class="col">
+  <h2>Contact for pricing</h2>
+  <p class="lead">Tell us about your business and the software you run, and we’ll reply with a quote.</p>
+  <a class="address" data-mail href="mailto:hello@thetopresult.com">hello@thetopresult.com</a>
 </div></div></section>
 
 <section id="ask">
   <h2>Fair questions</h2>
   <div>
-    <details open><summary>Do I pay before I see it?</summary><p>No. We build the site first and show it to you finished. You start paying when you decide to keep it.</p></details>
-    <details><summary>How much work is it for me?</summary><p>About ten minutes. Tell us what you do, where you are and how customers reach you, and we take it from there.</p></details>
-    <details><summary>What if I want something changed?</summary><p>Ask us and we change it. That’s part of the $97, as often as you need.</p></details>
+    <details open><summary>How much does it cost?</summary><p>It depends on what your business needs, mostly the software you want connected. Email <a data-mail href="mailto:hello@thetopresult.com">hello@thetopresult.com</a> and we’ll send you a quote.</p></details>
+    <details><summary>Do I pay before I see it?</summary><p>No. We build the site first and show it to you finished. You start paying when you decide to keep it.</p></details>
+    <details><summary>How much work is it for me?</summary><p>About ten minutes for the site itself. Tell us what you do, where you are and how customers reach you, and we take it from there. If we connect your software, we’ll also need you to give us access to it.</p></details>
+    <details><summary>What if I want something changed?</summary><p>Ask us and we change it, as often as you need. We also look after the hosting, security and backups.</p></details>
+    <details><summary>Can you connect the software we already use?</summary><p>Yes, everything on our list of integrations. If yours isn’t on it, send us its name and ask. Larger connections, like an operations or payroll system, can take longer than the site, so we plan the timing with you.</p></details>
     <details><summary>Will it put me at the top of Google?</summary><p>Not by itself, and be careful of anyone who promises that. We do include Google setup, so people looking for you land in the right place.</p></details>
-    <details><summary>What happens if I leave?</summary><p>The payments stop and you keep the site. There’s no contract to get out of.</p></details>
+    <details><summary>What happens if I leave?</summary><p>You keep the site. There’s no contract to get out of.</p></details>
   </div>
 </section>
 
@@ -264,9 +341,9 @@ footer{margin-top:clamp(28px,6vh,64px);font-size:16px;color:var(--soft)}
   <h2>See yours finished first</h2>
   <p class="lead">Send us the name of your business. We’ll build the site and show you, and then you decide.</p>
   <div class="go"><a class="btn large" data-mail href="mailto:hello@thetopresult.com">Get my site</a><a href="mailto:hello@thetopresult.com" data-mail>hello@thetopresult.com</a></div>
-  <footer>The Top Result</footer>
+  <footer>The Top Result. Product names and marks belong to their owners.</footer>
 </div></div></section>
 </main>
-<script type="module" src="/assets/home/main.js?v=2" onerror="document.documentElement.classList.add('flat')"></script>
+<script type="module" src="/assets/home/main.js?v=3" onerror="document.documentElement.classList.add('flat')"></script>
 </body>
 </html>

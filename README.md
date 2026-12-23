@@ -5,7 +5,7 @@ Static site. Hosted on GitHub Pages, custom domain via CNAME. Any push to
 
 | Path | What |
 |---|---|
-| `/` | Home page: websites for businesses. Light through rippled glass spells the visitor's business name, then forms sample sites. `/?for=Name` opens it with a name filled in. Built scripts are in `assets/home/`; the source is in `src/home/` (`npm i && npm run build` there). |
+| `/` | Home page: websites for businesses. Light through rippled glass spells the visitor's business name, then forms sample sites, the general business integrations and the contact address. No price: visitors are asked to write to hello@thetopresult.com for one. `/?for=Name` opens it with a name filled in. Built scripts are in `assets/home/`; the source is in `src/home/` (`npm i && npm run build` there). |
 | `/live/` | Live stream player (WebRTC/WHEP). Talks to `https://stream.thetopresult.com/live/whep`, which runs on Mike's PC — see `C:\Users\mike\Code\stream-server`. Shows OFFLINE and keeps polling when nothing is on air. |
 | `/vector/` | VECTOR city defense game. |
 | `/business/` | The earlier marketing site, still linked from previews — websites built and managed for local service businesses. |

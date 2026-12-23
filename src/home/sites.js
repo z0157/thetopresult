@@ -70,4 +70,4 @@ export const KINDS=[
 ];
 const imgs={},load=(src,left)=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>left?setTimeout(()=>r(load(src,left-1)),700*(4-left)):r(null);i.src=src});
 export const photo=id=>imgs[id]||(imgs[id]=load((photo.base||'/assets/home/')+id+'.webp',3));
-export async function paint(cv,kind,name,phone,px){const [w,h]=phone?SIZE.phone:SIZE.desk,im=await photo(kind.id),n=(name||'').trim()||kind.name;cv.width=px;cv.height=Math.round(px*h/w);c=cv.getContext('2d');c.save();c.scale(px/w,px/w);c.textBaseline='alphabetic';kind.draw(n,im,phone);c.restore();return cv}
+export async function paint(cv,kind,name,phone,px){const [w,h]=phone?SIZE.phone:SIZE.desk,im=await photo(kind.id),n=(name||'').trim()||kind.name;if(im)await im.decode().catch(()=>{});cv.width=px;cv.height=Math.round(px*h/w);c=cv.getContext('2d');c.save();c.scale(px/w,px/w);c.textBaseline='alphabetic';kind.draw(n,im,phone);c.restore();return cv}

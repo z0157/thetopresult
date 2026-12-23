@@ -2,6 +2,7 @@
 // The light starts out even. We need a smooth map that moves it so the picture's bright parts
 // receive more and its dark parts less: one Poisson solve (by cosine transform) gives the flow,
 // then every point on the glass is carried along that flow to find where its light lands.
+import {shades} from './shades.js';
 
 function makeFFT(n){
   const cos=new Float64Array(n/2),sin=new Float64Array(n/2),rev=new Uint32Array(n),bits=Math.log2(n);
@@ -66,6 +67,9 @@ export function solve(img,w,h,aspect,floor=.07,steps=26){
   }
   return {map:out,mean};
 }
+let g;
 if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)
-  self.onmessage=({data:d})=>{const t=performance.now(),r=solve(d.img,d.w,d.h,d.aspect,d.floor,d.steps);
+  self.onmessage=({data:d})=>{let img=d.img;
+    if(!(img instanceof Float32Array)){if(!g||g.canvas.width!==d.w)g=new OffscreenCanvas(d.w,d.h).getContext('2d',{willReadFrequently:true});img=shades(g,d.img,d.w,d.h);d.img.close()}
+    const t=performance.now(),r=solve(img,d.w,d.h,d.aspect,d.floor,d.steps);
     self.postMessage({id:d.id,w:d.w,h:d.h,map:r.map,mean:r.mean,ms:performance.now()-t},[r.map.buffer])};
